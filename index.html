@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#122040"><link rel="icon" href="icon-192.png">
+<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Deutsch Yalla"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deutsch mit Kheri</title>
+<title>Deutsch Yalla</title>
 <style>
 :root{--bg:#fff;--fg:#1c1c24;--card:#f4f4f8;--muted:#6b6b7a;--a:#f50a6e;--b:#9c27b0;--ok:#1e9e5a;--bad:#d83a3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151b;--fg:#f1f1f5;--card:#23232d;--muted:#a0a0b0;color-scheme:dark}}
@@ -36,44 +36,73 @@ main{max-width:640px;margin:0 auto;padding:8px}
 #splash p{font-size:19px;margin:0 0 40px}
 #splash button{background:#fff3b0;color:#10264f;border:0;border-radius:50px;padding:16px 80px;font-size:24px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 </style>
+<style>
+:root{--bg:#0b0906!important;--fg:#f4ead3!important;--card:#17130c!important;--muted:#c2ae80!important;--a:#d4af37!important;--b:#d4af37!important;color-scheme:dark!important}
+html,body{background:#0b0906}
+#hd{background:#000!important;color:#e9cf85!important;border-bottom:1px solid #8a6d25;letter-spacing:.5px}
+#hd button{color:#d4af37!important}
+.tile{background:linear-gradient(160deg,#1d170c,#0e0b06)!important;color:#e9cf85!important;border:1px solid #8a6d25!important;border-radius:10px!important;box-shadow:0 2px 8px rgba(0,0,0,.55)!important}
+.tile.wide{border:1.5px solid #d4af37!important;font-weight:700}
+.word,.card{background:#15110a!important;border:1px solid rgba(212,175,55,.38)!important}
+.card .de,.word .de{color:#f6e7bd}
+.ar{color:#c2ae80}
+.pr{color:#d4af37!important}
+.ban{background:#15110a!important;color:#e9cf85!important;border:1px solid #8a6d25}
+.spk{background:#d4af37!important;color:#140f05!important}
+.opt{border-color:#8a6d25!important;color:#f4ead3!important}
+.opt.ok{background:#1e9e5a!important;border-color:#1e9e5a!important}
+.opt.bad{background:#d83a3a!important;border-color:#d83a3a!important}
+.next{background:linear-gradient(#e2bf4f,#b08a2c)!important;color:#140f05!important;font-weight:700}
+.tip{background:#2a2108!important;color:#f0dc9a!important;border:1px solid #8a6d25}
+.gt th{background:#8a6d25!important;color:#fff!important}
+.gt td{border-color:rgba(212,175,55,.3)!important}
+.bd{background:#8a6d25!important}
+.sq{border-color:#8a6d25!important}
+h3,.soc .st{color:#d4af37}
+.soc a{color:#e9cf85!important}
+#splash{background:#000!important;color:#e9cf85!important}
+#splash h2{letter-spacing:3px;color:#d4af37}
+#splash button{background:linear-gradient(#e2bf4f,#b08a2c)!important;color:#140f05!important}
+</style>
 </head>
 <body>
-<div id="splash"><div class="f">🇩🇪</div><h2>Deutsch mit Kheri</h2><p>من الصفر حتى التحدث بثقة!</p><button onclick="this.parentNode.style.display='none'">ابدأ</button></div>
+<div id="splash"><img src="icon-192.png" alt="DY" width="150" height="150" style="border-radius:50%;margin-bottom:10px"><h2>Deutsch Yalla</h2><p>كل يوم كلمة جديدة بالألماني</p><button onclick="this.parentNode.style.display='none'">ابدأ</button></div>
 <div id="hd"></div>
 <main id="app"></main>
 <div id="toast"></div>
 <script>
 var D={
-"الارقام":"eins:1;zwei:2;drei:3;vier:4;fünf:5;sechs:6;sieben:7;acht:8;neun:9;zehn:10;zwanzig:20;hundert:100",
 "الحروف":"A:آ;B:بيه;D:ديه;E:إيه;G:غيه;K:كا;M:إم;S:إس;Ä:ايه مائلة;Ö:أوه مضمومة;Ü:أوو مضمومة;ß:إس تسيت",
-"الروتين اليومي":"aufstehen:ينهض;duschen:يستحم;frühstücken:يتناول الفطور;arbeiten:يعمل;essen:يأكل;lernen:يدرس;kochen:يطبخ;schlafen:ينام",
 "الحروف المركبه":"Schule:sch = ش (مدرسة);Buch:ch = خ (كتاب);Eis:ei = آي (ثلج);Liebe:ie = ي طويلة (حب);Euro:eu = أوي (يورو);Auto:au = آو (سيارة);Straße:st = شت (شارع);Sport:sp = شب (رياضة);Apfel:pf = بف (تفاحة);Deutsch:tsch = تش (ألماني)",
-"ايام الاسبوع":"Montag:الاثنين;Dienstag:الثلاثاء;Mittwoch:الأربعاء;Donnerstag:الخميس;Freitag:الجمعة;Samstag:السبت;Sonntag:الأحد",
+"الارقام":"eins:1;zwei:2;drei:3;vier:4;fünf:5;sechs:6;sieben:7;acht:8;neun:9;zehn:10;zwanzig:20;hundert:100",
 "التحيات":"Hallo:مرحباً;Guten Morgen:صباح الخير;Guten Tag:طاب يومك;Guten Abend:مساء الخير;Gute Nacht:تصبح على خير;Tschüss:مع السلامة;Danke:شكراً;Bitte:من فضلك / عفواً",
-"شهور السنه":"Januar:كانون الثاني;Februar:شباط;März:آذار;April:نيسان;Mai:أيار;Juni:حزيران;Juli:تموز;August:آب;September:أيلول;Oktober:تشرين الأول;November:تشرين الثاني;Dezember:كانون الأول",
 "تعريف عن النفس":"Ich heiße …:اسمي …;Ich komme aus …:أنا من …;Ich bin … Jahre alt:عمري … سنة;Ich wohne in …:أسكن في …;Ich spreche Arabisch:أتكلم العربية;Ich lerne Deutsch:أتعلم الألمانية;Wie heißt du?:ما اسمك؟;Freut mich:تشرفت",
+"ايام الاسبوع":"Montag:الاثنين;Dienstag:الثلاثاء;Mittwoch:الأربعاء;Donnerstag:الخميس;Freitag:الجمعة;Samstag:السبت;Sonntag:الأحد",
+"شهور السنه":"Januar:كانون الثاني;Februar:شباط;März:آذار;April:نيسان;Mai:أيار;Juni:حزيران;Juli:تموز;August:آب;September:أيلول;Oktober:تشرين الأول;November:تشرين الثاني;Dezember:كانون الأول",
 "فصول السنه":"der Frühling:الربيع;der Sommer:الصيف;der Herbst:الخريف;der Winter:الشتاء;heiß:حار;kalt:بارد;der Regen:المطر;der Schnee:الثلج",
-"الهوايات":"lesen:القراءة;schwimmen:السباحة;Fußball spielen:لعب كرة القدم;reisen:السفر;malen:الرسم;kochen:الطبخ;Musik hören:سماع الموسيقى;tanzen:الرقص",
-"الامراض":"die Grippe:الإنفلونزا;das Fieber:الحمى;der Husten:السعال;die Erkältung:الزكام;Kopfschmerzen:صداع;Bauchschmerzen:ألم البطن;Zahnschmerzen:ألم الأسنان;krank:مريض",
-"الاتجاهات":"links:يسار;rechts:يمين;geradeaus:مباشرة;hier:هنا;dort:هناك;nah:قريب;weit:بعيد;Wo ist …?:أين …؟",
-"المهن":"der Arzt:الطبيب;der Lehrer:المعلم;der Fahrer:السائق;der Koch:الطباخ;der Ingenieur:المهندس;der Polizist:الشرطي;der Bäcker:الخباز;der Student:الطالب",
 "الساعة":"die Uhr:الساعة;Wie spät ist es?:كم الساعة؟;Es ist eins:الساعة الواحدة;halb drei:الثانية والنصف;Viertel nach:وربع;Viertel vor:إلا ربع;die Minute:الدقيقة;die Stunde:ساعة (مدة)",
+"الروتين اليومي":"aufstehen:ينهض;duschen:يستحم;frühstücken:يتناول الفطور;arbeiten:يعمل;essen:يأكل;lernen:يدرس;kochen:يطبخ;schlafen:ينام",
 "العائلة":"Vater:الأب;Mutter:الأم;Bruder:الأخ;Schwester:الأخت;Sohn:الابن;Tochter:البنت;Großvater:الجد;Großmutter:الجدة",
+"المهن":"der Arzt:الطبيب;der Lehrer:المعلم;der Fahrer:السائق;der Koch:الطباخ;der Ingenieur:المهندس;der Polizist:الشرطي;der Bäcker:الخباز;der Student:الطالب",
+"الهوايات":"lesen:القراءة;schwimmen:السباحة;Fußball spielen:لعب كرة القدم;reisen:السفر;malen:الرسم;kochen:الطبخ;Musik hören:سماع الموسيقى;tanzen:الرقص",
+"البيت":"das Zimmer:الغرفة;die Küche:المطبخ;das Bad:الحمام;das Bett:السرير;der Tisch:الطاولة;der Stuhl:الكرسي;die Tür:الباب;das Fenster:الشباك",
 "الملابس":"das Hemd:القميص;die Hose:البنطلون;das Kleid:الفستان;der Schuh:الحذاء;die Jacke:الجاكيت;die Mütze:القبعة;der Rock:التنورة;die Socke:الجورب",
 "الالوان":"rot:أحمر;blau:أزرق;grün:أخضر;gelb:أصفر;schwarz:أسود;weiß:أبيض;braun:بني;grau:رمادي",
-"الصيدلية":"die Apotheke:الصيدلية;das Medikament:الدواء;die Tablette:الحبة;die Salbe:المرهم;das Rezept:الوصفة الطبية;der Hustensaft:شراب السعال;das Pflaster:اللصقة;das Thermometer:ميزان الحرارة",
-"البيت":"das Zimmer:الغرفة;die Küche:المطبخ;das Bad:الحمام;das Bett:السرير;der Tisch:الطاولة;der Stuhl:الكرسي;die Tür:الباب;das Fenster:الشباك",
-"الكافيه":"der Kaffee:القهوة;der Tee:الشاي;der Kuchen:الكيك;der Saft:العصير;der Zucker:السكر;die Rechnung:الحساب;Ein Tisch für zwei:طاولة لشخصين;Die Speisekarte, bitte:القائمة من فضلك",
 "الاكل والشرب":"das Brot:الخبز;das Wasser:الماء;der Reis:الرز;das Fleisch:اللحم;der Apfel:التفاحة;der Kaffee:القهوة;der Tee:الشاي;die Milch:الحليب",
-"صفات":"groß:كبير;klein:صغير;schön:جميل;neu:جديد;alt:قديم;schnell:سريع;gut:جيد;schlecht:سيئ",
+"الكافيه":"der Kaffee:القهوة;der Tee:الشاي;der Kuchen:الكيك;der Saft:العصير;der Zucker:السكر;die Rechnung:الحساب;Ein Tisch für zwei:طاولة لشخصين;Die Speisekarte, bitte:القائمة من فضلك",
 "الاماكن":"das Haus:البيت;die Schule:المدرسة;der Bahnhof:محطة القطار;das Krankenhaus:المستشفى;der Markt:السوق;die Stadt:المدينة;der Park:الحديقة;das Restaurant:المطعم",
-"الجسم":"der Kopf:الرأس;die Hand:اليد;der Fuß:القدم;das Auge:العين;die Nase:الأنف;der Mund:الفم;das Ohr:الأذن;der Arm:الذراع",
+"الاتجاهات":"links:يسار;rechts:يمين;geradeaus:مباشرة;hier:هنا;dort:هناك;nah:قريب;weit:بعيد;Wo ist …?:أين …؟",
+"المواصلات":"der Bus:الباص;der Zug:القطار;das Auto:السيارة;das Flugzeug:الطائرة;das Fahrrad:الدراجة;das Taxi:التاكسي;die U-Bahn:المترو;das Ticket:التذكرة",
 "العملات":"der Euro:اليورو;der Dollar:الدولار;das Geld:المال;der Cent:السنت;bar:نقداً;die Karte:البطاقة;billig:رخيص;teuer:غالي",
-"المواصلات":"der Bus:الباص;der Zug:القطار;das Auto:السيارة;das Flugzeug:الطائرة;das Fahrrad:الدراجة;das Taxi:التاكسي;die U-Bahn:المترو;das Ticket:التذكرة"
+"الجسم":"der Kopf:الرأس;die Hand:اليد;der Fuß:القدم;das Auge:العين;die Nase:الأنف;der Mund:الفم;das Ohr:الأذن;der Arm:الذراع",
+"الامراض":"die Grippe:الإنفلونزا;das Fieber:الحمى;der Husten:السعال;die Erkältung:الزكام;Kopfschmerzen:صداع;Bauchschmerzen:ألم البطن;Zahnschmerzen:ألم الأسنان;krank:مريض",
+"الصيدلية":"die Apotheke:الصيدلية;das Medikament:الدواء;die Tablette:الحبة;die Salbe:المرهم;das Rezept:الوصفة الطبية;der Hustensaft:شراب السعال;das Pflaster:اللصقة;das Thermometer:ميزان الحرارة",
+"صفات":"groß:كبير;klein:صغير;schön:جميل;neu:جديد;alt:قديم;schnell:سريع;gut:جيد;schlecht:سيئ",
+"الجمل الأكثر استخداما":"Guten Morgen!:صباح الخير!;Schönen Tag noch!:أتمنى لك يومًا سعيدًا;Wie geht's dir?:كيف حالك؟;Alles klar!:كل شيء على ما يرام;Kein Problem!:لا مشكلة!;Mach dir keine Sorgen!:لا تقلق!;Was kostet das?:كم سعر هذا؟;Kann ich mit Karte bezahlen?:هل يمكنني الدفع بالبطاقة؟;Ich schaue mich nur um.:أنا أتفرج فقط.;Könnte ich bitte die Speisekarte haben?:هل يمكنني الحصول على قائمة الطعام من فضلك؟;Zum Mitnehmen, bitte.:من فضلك، أريده للأخذ خارج المطعم.;Die Rechnung, bitte!:الحساب من فضلك!;Wo ist die nächste Haltestelle?:أين أقرب محطة؟;Wie komme ich zum Bahnhof?:كيف أصل إلى محطة القطار؟;Wann fährt der nächste Zug?:متى ينطلق القطار القادم؟;Muss ich hier umsteigen?:هل يجب أن أغير القطار هنا؟;Ist dieser Platz noch frei?:هل هذا المقعد ما يزال شاغرا؟;Ich habe mich verlaufen.:لقد ضللت الطريق.;Können Sie mir bitte helfen?:هل يمكنك مساعدتي من فضلك؟;Könnten Sie das bitte wiederholen?:هل يمكنك إعادة ذلك من فضلك؟;Ich habe das nicht verstanden.:لم أفهم ذلك.;Könnten Sie bitte langsamer sprechen?:هل يمكنك التحدث ببطء أكثر من فضلك؟;Einen Moment bitte!:لحظة من فضلك!;Das macht nichts!:لا بأس، لا مشكلة!;Na klar!:بالطبع!;Auf jeden Fall!:بالتأكيد!;Das kommt darauf an.:هذا يعتمد على الأمر.;Keine Ahnung!:ليس لدي أي فكرة!;Das ist mir egal!:لا يهمني ذلك!;Bis später!:أراك لاحقاً!"
 };
 var T=Object.keys(D).map(function(k){return{ar:k,w:D[k].split(";").map(function(x){var y=x.split(":");return{de:y[0],ar:y[1]}})}});
 var app=document.getElementById("app"),hd=document.getElementById("hd");
-function head(t,back){hd.innerHTML=(back?'<button onclick="home()">→</button>':'')+'<span>'+t+'</span><button aria-label="menu" onclick="msg(\'Deutsch mit Kheri\')">⋮</button>'}
+function head(t,back){hd.innerHTML=(back?'<button onclick="home()">→</button>':'')+'<span>'+t+'</span><button aria-label="menu" onclick="msg(\'Deutsch Yalla\')">⋮</button>'}
 var VO=[];function loadV(){try{VO=speechSynthesis.getVoices()||[]}catch(e){}}
 try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
 function msg(t){var m=document.getElementById("toast");m.textContent=t;m.style.display="block";clearTimeout(msg.t);msg.t=setTimeout(function(){m.style.display="none"},6000)}
@@ -86,7 +115,7 @@ try{speechSynthesis.cancel();speechSynthesis.resume();
 setTimeout(function(){var u=new SpeechSynthesisUtterance(s);u.lang="de-DE";if(d)u.voice=d;u.rate=.85;u.volume=1;
 u.onerror=function(){msg("تعذّر تشغيل الصوت. تأكد أن الجوال مو على الصامت وارفع الصوت.")};
 speechSynthesis.speak(u)},80)}catch(e){msg("تعذّر تشغيل الصوت.")}}
-function home(){head("Home");
+function home(){head("Deutsch Yalla");
 app.innerHTML='<div class="grid">'+T.map(function(t,i){return '<button class="tile'+((Math.floor(i/2)+i%2)%2?'':' p')+'" onclick="topic('+i+')">'+t.ar+'</button>'}).join("")+'</div><button class="tile wide" onclick="quiz(-1)">level A1</button>'}
 function topic(i){var t=T[i];head(t.ar,1);
 app.innerHTML=t.w.map(function(w,j){return '<div class="word"><div class="t"><div class="de">'+w.de+'</div><div class="ar">'+w.ar+'</div></div><button class="spk" onclick="speak(T['+i+'].w['+j+'].de)">🔊</button></div>'}).join("")+'<button class="tile wide" onclick="quiz('+i+')">اختبار: '+t.ar+'</button>';window.scrollTo(0,0)}
@@ -143,7 +172,8 @@ var TP={
 "المواصلات":"حرف الجر mit يأخذ Dativ دائماً: mit dem Zug.",
 "الملابس":"للنفي: kein / keine حسب الجنس: kein Tisch، keine Hose."};
 var CC=["#e74c5c","#2e9e5b","#2f7de1","#f08a24","#8e44ad","#16a3a3"];
-function topic(i){var t=T[i],em=EM[i]||[];head(t.ar,1);
+var OK=["الارقام", "الحروف", "الروتين اليومي", "الحروف المركبه", "ايام الاسبوع", "التحيات", "شهور السنه", "تعريف عن النفس", "فصول السنه", "الهوايات", "الامراض", "الاتجاهات", "المهن", "الساعة", "العائلة", "الملابس", "الالوان", "الصيدلية", "البيت", "الكافيه", "الاكل والشرب", "صفات", "الاماكن", "الجسم", "العملات", "المواصلات"];var EMK={};OK.forEach(function(k,n){EMK[k]=EM[n]});EMK["الجمل الأكثر استخداما"]=[];for(var q=0;q<40;q++)EMK["الجمل الأكثر استخداما"].push("💬");
+function topic(i){var t=T[i],em=EMK[t.ar]||[];head(t.ar,1);
 var h='<div class="ban">🇩🇪 '+t.ar+'</div>';
 h+=t.w.map(function(w,j){var p=PR[w.de];return '<div class="card" style="--cc:'+CC[j%6]+'"><div class="em">'+(em[j]||"📘")+'</div><div class="t"><div class="de">'+w.de+'</div>'+(p?'<div class="pr">('+p+')</div>':'')+'<div class="ar">'+w.ar+'</div></div><button class="spk" onclick="speak(T['+i+'].w['+j+'].de)">🔊</button></div>'}).join("");
 var ex=EX[t.ar]||[];
@@ -168,10 +198,10 @@ app.innerHTML='<div class="ban">🇩🇪 الحروف الألمانية A–Z</
 .soc svg{width:28px;height:28px}
 </style>
 <script>
-var SOC='<div class="soc"><div class="st">تابعني</div><div class="row">'
-+'<a href="https://www.instagram.com/kheri_25" target="_blank" rel="noopener"><span class="b" style="background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>kheri_25</a>'
-+'<a href="https://x.com/kheri_25" target="_blank" rel="noopener"><span class="b" style="background:#000;border:1px solid #666"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></span>kheri_25</a>'
-+'<a href="https://www.facebook.com/search/top?q=Kheri%20Y%20Suleiman" target="_blank" rel="noopener"><span class="b" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></span>Kheri Y Suleiman</a>'
+var SOC='<div class="soc"><div class="st">تابعنا</div><div class="row">'
++'<a href="https://www.instagram.com/deutschyalla7" target="_blank" rel="noopener"><span class="b" style="background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>deutschyalla7</a>'
++'<a href="https://www.instagram.com/deutschyalla7" target="_blank" rel="noopener"><span class="b" style="background:#000;border:1px solid #666"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></span>deutschyalla7</a>'
++'<a href="https://www.instagram.com/deutschyalla7" target="_blank" rel="noopener"><span class="b" style="background:#1877f2"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></span>deutschyalla7</a>'
 +'</div></div>';
 var _hm=home;
 home=function(){_hm();app.insertAdjacentHTML("beforeend",SOC)};
@@ -197,8 +227,8 @@ var VD='antworten|Dat|Bitte antworte mir schnell!|فدوه جاوبني بساع
 var V=VD.split(';;').map(function(s){var p=s.split('|');return{v:p[0],c:p[1],s:p[2],a:p[3]}});
 function vdict(){head('قاموس الأفعال',1);app.innerHTML='<div class="ban">📚 قاموس الأفعال ('+V.length+')</div><input class="sq" placeholder="ابحث بالألماني أو العربي..." oninput="vd(this.value)"><div id="vl"></div><div class="tip">💡 تضاف أفعال جديدة باستمرار.</div>';vd('');window.scrollTo(0,0)}
 function vd(q){q=(q||'').toLowerCase();var l=V.filter(function(x){return !q||(x.v+' '+x.s+' '+x.a).toLowerCase().indexOf(q)>-1});document.getElementById('vl').innerHTML=l.length?l.map(function(x){return '<div class="card" style="--cc:'+CC[x.v.length%6]+'"><div class="t"><div class="de" style="font-size:22px">'+x.v+' <span class="bd">'+x.c+'</span></div><div class="de" style="font-size:15px;font-weight:500">'+x.s+'</div><div class="ar">'+x.a+'</div></div><button class="spk" data-s="'+x.s+'" onclick="speak(this.dataset.s)">🔊</button></div>'}).join(''):'<p>ما لقيت نتيجة</p>'}
-var BT='<button class="tile wide" style="background:#0f2a5c;display:block" onclick="gram()">📘 القواعد</button><button class="tile wide" style="background:#1e9e5a;display:block" onclick="vdict()">📚 قاموس الأفعال</button>';
-var _h2=home;home=function(){_h2();var s=document.querySelector('.soc');if(s)s.insertAdjacentHTML('beforebegin',BT)};
+var BT='<button class="tile wide" style="background:#0f2a5c;display:block" onclick="gram()">📘 القواعد</button><button class="tile wide" style="background:#1e9e5a;display:block" onclick="vdict()">📚 قاموس الأفعال</button>'+'<button class="tile wide" style="background:#e65100;display:block" onclick="topic('+(T.length-1)+')">💬 الجمل الأكثر استخداما</button>';
+var _h2=home;home=function(){_h2();var gt=document.querySelectorAll('.grid .tile');var lt=gt[gt.length-1];if(lt&&lt.textContent==='الجمل الأكثر استخداما')lt.remove();var s=document.querySelector('.soc');if(s)s.insertAdjacentHTML('beforebegin',BT)};
 home();
 </script>
 <script>
